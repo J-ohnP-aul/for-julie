@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Phone-first viewport. viewport-fit=cover lets the design reach into the notch area. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>For Julie</title>
+  <meta name="description" content="A small love letter for Julie, opened by candlelight on New Year's Eve.">
+  <meta name="theme-color" content="#060b1f">
+
+  <!-- Heart favicon (inline SVG, no extra file needed) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%8D%3C/text%3E%3C/svg%3E">
+
+  <!-- Fonts:
+       - Pinyon Script: titles, greeting and signature
+       - Italiana: the intro line under the name and the button
+       - Cormorant Garamond: the teasing line
+       - Lora: the body of the letter (sturdy and easy to read over the photo)
+       If fonts cannot load, the browser falls back to classic serif fonts. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Italiana&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ Background: photo + tints ============ -->
+  <div class="bg" aria-hidden="true">
+    <!-- Four photos, set in style.css. Before the letter opens, photo3.jpg
+         and photo4.jpg crossfade into each other. After it opens, photo.jpg
+         and photo2.jpg crossfade. If photos are missing, only the midnight
+         colour shows. -->
+    <div class="bg-photo" id="bg-photo">
+      <!-- Intro pair: shown before she opens the letter -->
+      <div class="bg-pair bg-pair--intro">
+        <div class="bg-photo__img bg-photo__img--intro1"></div>
+        <div class="bg-photo__img bg-photo__img--intro2"></div>
+      </div>
+      <!-- Letter pair: shown once she opens the letter -->
+      <div class="bg-pair bg-pair--letter">
+        <div class="bg-photo__img bg-photo__img--one"></div>
+        <div class="bg-photo__img bg-photo__img--two"></div>
+      </div>
+    </div>
+    <!-- Midnight-to-gold tint. It lifts when the photo clears. -->
+    <div class="bg-tint bg-tint--night"></div>
+    <!-- Colour wash (royal blue, plum, rose gold) that blooms when the
+         photo comes out clearly on the letter screen. -->
+    <div class="bg-tint bg-tint--color"></div>
+  </div>
+
+  <!-- Soft dark veil over the background while she reads -->
+  <div class="reading-veil" aria-hidden="true"></div>
+
+  <!-- ============ Golden dust motes (filled by script.js) ============ -->
+  <div class="dust" id="dust" aria-hidden="true"></div>
+
+  <!-- ============ Screen 1: the quiet intro ============ -->
+  <main class="screen screen--intro" id="intro">
+    <div class="intro-top">
+      <h1 class="intro-line">
+        <span class="intro-name">Julie,</span>
+        <!-- Thin gold line with a small diamond, to break up the title -->
+        <span class="intro-ornament" aria-hidden="true"></span>
+        <span class="intro-rest">I have something for you</span>
+      </h1>
+      <!-- The teasing line changes on each tap. It reserves its own space,
+           so the button below can never overlap it. -->
+      <p class="tease" id="tease" aria-live="polite"></p>
+    </div>
+
+    <!-- The playfield is the area where the button is allowed to move. -->
+    <div class="playfield" id="playfield">
+      <button class="open-btn" id="open-btn" type="button">Tap to open</button>
+    </div>
+  </main>
+
+  <!-- ============ Screen 2: the letter, text directly over the photo ============ -->
+  <section class="letter-screen" id="letter" aria-hidden="true">
+    <div class="letter-stage">
+      <!-- The letter text. Poem blocks are added by script.js. -->
+      <article class="letter" id="paper" aria-label="Love letter for Julie">
+        <h2 class="letter-title">A Letter for Julie</h2>
+
+        <div class="poem" id="poem"></div>
+
+        <!-- Closing line, shown after the last poem block -->
+        <div class="letter-ending" id="letter-ending">
+          <span class="ending-heart" aria-hidden="true">&#9829;</span>
+          <p class="ending-text">Happy New Year.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ Mute button (shown only when music starts) ============ -->
+  <button class="mute-btn" id="mute-btn" type="button" aria-label="Mute music" hidden>
+    <!-- Sound on icon -->
+    <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4z" fill="currentColor" stroke="none"/>
+      <path d="M15.5 9a4.2 4.2 0 0 1 0 6"/>
+      <path d="M18 6.5a7.5 7.5 0 0 1 0 11"/>
+    </svg>
+    <!-- Sound off icon -->
+    <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4z" fill="currentColor" stroke="none"/>
+      <path d="M16 9.5l5 5M21 9.5l-5 5"/>
+    </svg>
+  </button>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
