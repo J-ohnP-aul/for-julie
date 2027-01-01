@@ -26,6 +26,7 @@
   --font-display: "Italiana", "Cormorant Garamond", Georgia, serif;
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-letter: "Lora", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body-script: "Great Vibes", "Pinyon Script", "Snell Roundhand", cursive;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -490,16 +491,17 @@ body.letter-open .reading-veil {
 .poem { position: relative; }
 
 /* One block of the letter. Each block fades in on its own
-   (script.js adds .is-visible). Lora Italic, normal weight, stays
-   readable over a bright photo; dark shadows lift it off the image. */
+   (script.js adds .is-visible). Great Vibes is a flowing script like the
+   gold headings, but open enough to read a whole letter. It is set larger
+   and a little bolder in colour so it stays easy to read over the photo. */
 .poem-line {
-  margin: 0 0 1.15em;
-  font-family: var(--font-letter);
+  margin: 0 0 0.9em;
+  font-family: var(--font-body-script);
   font-weight: 400;
-  font-style: italic;
-  font-size: clamp(1.05rem, 0.95rem + 0.75vw, 1.3rem);
-  line-height: 1.75;
-  letter-spacing: 0.005em;
+  font-style: normal;
+  font-size: clamp(1.45rem, 1.2rem + 1.3vw, 1.95rem);
+  line-height: 1.65;
+  letter-spacing: 0.015em;
   color: var(--cream);
   text-wrap: pretty;
   text-shadow:
@@ -634,7 +636,7 @@ body.letter-open .reading-veil {
 /* Narrow phones: slightly smaller side padding for the letter text. */
 @media (max-width: 360px) {
   .letter-screen { padding-left: 14px; padding-right: 14px; }
-  .poem-line { font-size: 1.02rem; line-height: 1.7; }
+  .poem-line { font-size: 1.35rem; line-height: 1.65; }
 }
 
 
