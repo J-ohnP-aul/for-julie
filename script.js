@@ -13,21 +13,67 @@
 const POEM_LINES = [
   "Dear Julie,",
 
-  "Since the day Noble found you, this world has worn a softer light—though it is a mercy that nearly blinds a man who was never built for peace. Of all the seasons he has lived through, knowing you is the one he would keep, even if keeping it costs him his sleep.",
+  "Since Noble surrendered his guarded heart to you,",
 
-  "Even when you and he have drifted aside, Noble is left with nothing but his thoughts—and what terrible, loyal company they are. They are the same sentences he sets down in the dark whenever you wander quietly into his heart, like a light left burning for him alone.",
+  "the world has worn a softer light from his end.",
 
-  "So many dreams he never dared give a voice to remain folded inside him, heavy enough to bruise yet delicate as petals pressed between dry pages. He does not even ask for certainty; his wish is smaller and more stubborn than that—only that one day those quiet things might survive the crossing into reality.",
+  "Of all the seasons he has weathered,",
 
-  "He is grateful for all he has shared with you, with that feverish gratitude a man feels when he knows he was given more than his nerves could hold. What you are to his heart, Noble carries the way a desperate man carries a single flame through open wind—cupped in both hands, trembling at the thought of losing it, refusing to set it down even as the heat blisters his palms.",
+  "knowing you is the only one he’d choose to keep.",
 
-  "What remains of Noble now is unknown—perhaps only a shadow kept upright by habit and memory. Yet it is recorded that he was once happy, truly happy, in the unguarded way he appears behind these very lines: faded into the background of the page, almost swallowed by the paper, yet undeniably real. He keeps that faint ghost there as the sole evidence that, for one brief season, joy was effortless.",
+  "Even when you and he have drifted aside,",
 
-  "He holds you dear, to the end, whatever end the year brings.",
+  "Noble has kept only his thoughts—",
+
+  "the same ones he writes down,",
+
+  "whenever you wander quietly into his heart,",
+
+  "like a light left burning for him alone. 🕯️",
+
+  "So many dreams and quiet potentials",
+
+  "left without a voice or action,",
+
+  "still folded neatly inside his heart.",
+
+  "Their weight is all that’s left of them,",
+
+  "resting on his chest,",
+
+  "soft as petals pressed in a book. 🌹",
+
+  "His wish is quiet, and it stays:",
+
+  "that one day these dreams find their way to reality.",
+
+  "He is grateful for all he has shared with you.",
+
+  "What would Noble draft",
+
+  "in summary of everything oriented toward you—",
+
+  "all he felt, adored, and yearned for?",
+
+  "He settled on holding you",
+
+  "more than dear.",
+
+  "What remains of him is the same gambler,",
+
+  "but once a blissful man,",
+
+  "visible right behind these words—",
+
+  "when he holds you, when he is with you.",
 
   "Happy New Year, Julie.",
-  "Yours—in every fever and every hush,",
-  "Noble ♥"
+
+  "My Julie. ✨",
+
+  "♥ 🌹",
+
+  "Noble"
 ];
 
 /* 2. TEASING LINES — one is shown on each playful tap, in order.
@@ -50,8 +96,8 @@ const MUSIC_VOLUME = 0.3;        // starting volume (0 to 1), about 30 percent
 const MUSIC_FADE_MS = 2500;      // gentle fade-in time in milliseconds
 
 /* 5. POEM PACE — time between poem lines in milliseconds.
-      Paragraphs are long, so give each one a little more time. */
-const LINE_DELAY_MS = 1400;
+      The lines are short, so they can come a little quicker. */
+const LINE_DELAY_MS = 900;
 
 /* =================== END OF SETTINGS =================== */
 
@@ -325,7 +371,7 @@ function revealPoem(stepDelay) {
       index++;
       setTimeout(next, stepDelay);
     } else {
-      setTimeout(() => ending.classList.add("is-visible"), 700);
+      if (ending) setTimeout(() => ending.classList.add("is-visible"), 700);
     }
   };
   next();
