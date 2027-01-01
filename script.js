@@ -121,6 +121,7 @@ const BUTTON_MARGIN = 14;        // smallest gap (px) between the button and the
 let taps = 0;                    // how many playful taps have happened
 let opened = false;              // has the letter been opened yet?
 let teaseTimer = null;
+let poemObserver = null;         // watches poem lines as they scroll into view
 
 
 /* ==================================================================
@@ -360,21 +361,54 @@ function buildPoem() {
   poemEl.appendChild(fragment);
 }
 
-/* Fade the poem lines in one by one, then show the closing heart. */
-function revealPoem(stepDelay) {
-  const lines = poemEl.children;
-  let index = 0;
+/* Make the poem lines emerge as they scroll into view. Each line fades in,
+   rises and clears from blur. Lines that enter the screen together come one
+   after another, so the letter seems to surface from the dark.
 
-  const next = () => {
-    if (index < lines.length) {
-      lines[index].classList.add("is-visible");
-      index++;
-      setTimeout(next, stepDelay);
-    } else {
-      if (ending) setTimeout(() => ending.classList.add("is-visible"), 700);
-    }
-  };
-  next();
+   stepDelay of 0 (reduced motion) shows every line at once. */
+function revealPoem(stepDelay) {
+  const lines = Array.from(poemEl.children);
+
+  // Reduced motion, or an old browser without IntersectionObserver:
+  // show all the text at once.
+  if (stepDelay === 0 || !("IntersectionObserver" in window)) {
+    lines.forEach((line) => line.classList.add("is-visible"));
+    if (ending) ending.classList.add("is-visible");
+    return;
+  }
+
+  if (poemObserver) poemObserver.disconnect();
+  let waiting = [];
+
+  poemObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      poemObserver.unobserve(entry.target);
+      waiting.push(entry.target);
+    });
+    if (!waiting.length) return;
+
+    // Lines that enter together emerge one after another, in reading order.
+    const batch = waiting;
+    waiting = [];
+    batch.sort((a, b) => lines.indexOf(a) - lines.indexOf(b));
+    batch.forEach((line, i) => {
+      const order = i * 380;
+      setTimeout(() => {
+        line.classList.add("is-visible");
+        // The last line ("Noble") is followed by the small closing heart.
+        if (ending && line === lines[lines.length - 1]) {
+          setTimeout(() => ending.classList.add("is-visible"), 700);
+        }
+      }, order);
+    });
+  }, {
+    root: letterScreen,
+    rootMargin: "0px 0px -6% 0px",
+    threshold: 0.12
+  });
+
+  lines.forEach((line) => poemObserver.observe(line));
 }
 
 /* Open the letter with a soft fade: the intro fades away, the photo clears,
@@ -408,6 +442,15 @@ buildPoem();
 loadPhoto();
 makeDust();
 centerButton();
+
+// Hold the background still while the letter is being scrolled.
+// body.is-scrolling pauses the photo wave, crossfade, tints, veil and dust.
+let scrollTimer = null;
+letterScreen.addEventListener("scroll", () => {
+  document.body.classList.add("is-scrolling");
+  clearTimeout(scrollTimer);
+  scrollTimer = setTimeout(() => document.body.classList.remove("is-scrolling"), 180);
+}, { passive: true });
 
 // Keep the button inside the playfield when the screen changes size.
 window.addEventListener("resize", clampButton);

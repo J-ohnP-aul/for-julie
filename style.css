@@ -26,7 +26,7 @@
   --font-display: "Italiana", "Cormorant Garamond", Georgia, serif;
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-letter: "Lora", "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-body-script: "Great Vibes", "Pinyon Script", "Snell Roundhand", cursive;
+  --font-fraktur: "UnifrakturMaguntia", "Old English Text MT", "Luminari", fantasy;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -403,6 +403,19 @@ body.letter-open .reading-veil {
 }
 
 
+/* While she scrolls the letter, the background holds still: the photo wave,
+   the crossfade, the tints, the veil and the dust all pause. The picture
+   stays firm and does not drift under the moving text. script.js adds
+   body.is-scrolling for as long as the scroll lasts. */
+body.is-scrolling .bg-photo,
+body.is-scrolling .bg-photo__img,
+body.is-scrolling .bg-tint,
+body.is-scrolling .reading-veil,
+body.is-scrolling .dust span {
+  animation-play-state: paused !important;
+}
+
+
 /* ---------- 5. Letter screen (text directly over the photo) ---------- */
 /* The letter fades in over the photo, which clears behind it. */
 .letter-screen {
@@ -414,6 +427,7 @@ body.letter-open .reading-veil {
   align-items: center;
   overflow-y: auto;
   overflow-x: hidden;
+  overscroll-behavior: contain;     /* the page behind the letter never moves */
   -webkit-overflow-scrolling: touch;
   padding: clamp(56px, 10vh, 104px) 18px calc(56px + env(safe-area-inset-bottom));
   opacity: 0;
@@ -474,13 +488,14 @@ body.letter-open .reading-veil {
 
 
 /* ---------- 6. Letter text, poem and closing ---------- */
-/* Gold script title with a warm, dark glow so it stays readable */
+/* Gold Fraktur (blackletter) title with a warm, dark glow */
 .letter-title {
-  margin: 0 0 0.2em;
-  font-family: var(--font-script);
+  margin: 0 0 0.35em;
+  font-family: var(--font-fraktur);
   font-weight: 400;
-  font-size: clamp(2.6rem, 9vw + 0.5rem, 3.6rem);
-  line-height: 1.2;
+  font-size: clamp(2.3rem, 8vw + 0.5rem, 3.2rem);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
   color: var(--gold-bright);
   text-shadow:
     0 2px 12px rgba(0, 0, 0, 0.9),
@@ -490,18 +505,19 @@ body.letter-open .reading-veil {
 
 .poem { position: relative; }
 
-/* One block of the letter. Each block fades in on its own
-   (script.js adds .is-visible). Great Vibes is a flowing script like the
-   gold headings, but open enough to read a whole letter. It is set larger
-   and a little bolder in colour so it stays easy to read over the photo. */
+/* One block of the letter. Each block emerges on its own when it scrolls
+   into view (script.js adds .is-visible). Old-style blackletter (Fraktur)
+   in cream, set large with dark shadows so it stays easy to read.
+   Hidden start: slightly lower, smaller and blurred, so the line comes
+   out of the dark like something rising into focus. */
 .poem-line {
   margin: 0 0 0.9em;
-  font-family: var(--font-body-script);
+  font-family: var(--font-fraktur);
   font-weight: 400;
   font-style: normal;
-  font-size: clamp(1.45rem, 1.2rem + 1.3vw, 1.95rem);
-  line-height: 1.65;
-  letter-spacing: 0.015em;
+  font-size: clamp(1.25rem, 1.1rem + 0.85vw, 1.55rem);
+  line-height: 1.85;
+  letter-spacing: 0.02em;
   color: var(--cream);
   text-wrap: pretty;
   text-shadow:
@@ -510,21 +526,27 @@ body.letter-open .reading-veil {
     0 0 12px rgba(0, 0, 0, 0.85),
     0 0 30px rgba(0, 0, 0, 0.6);
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 1.8s ease, transform 1.8s ease;
+  transform: translateY(30px) scale(0.96);
+  filter: blur(9px);
+  transition:
+    opacity 1.7s ease,
+    transform 1.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 1.7s ease;
+  will-change: opacity, transform, filter;
 }
 .poem-line.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+  filter: blur(0);
 }
 
 /* "Dear Julie," opens the letter in gold script */
 .poem-line:first-child {
-  margin-bottom: 0.35em;
-  font-family: var(--font-script);
+  margin-bottom: 0.4em;
+  font-family: var(--font-fraktur);
   font-weight: 400;
-  font-size: clamp(2.5rem, 9vw + 0.5rem, 3.4rem);
-  line-height: 1.25;
+  font-size: clamp(2.1rem, 7.5vw + 0.5rem, 2.9rem);
+  line-height: 1.3;
   color: var(--gold-bright);
   text-shadow:
     0 2px 12px rgba(0, 0, 0, 0.9),
@@ -534,10 +556,10 @@ body.letter-open .reading-veil {
 /* "Noble ♥" closes it the same way */
 .poem-line:last-child {
   margin-bottom: 0;
-  font-family: var(--font-script);
+  font-family: var(--font-fraktur);
   font-weight: 400;
-  font-size: clamp(2.6rem, 9.4vw + 0.5rem, 3.5rem);
-  line-height: 1.25;
+  font-size: clamp(2.3rem, 8.2vw + 0.5rem, 3.1rem);
+  line-height: 1.3;
   color: var(--gold-bright);
   text-shadow:
     0 2px 12px rgba(0, 0, 0, 0.9),
@@ -636,7 +658,7 @@ body.letter-open .reading-veil {
 /* Narrow phones: slightly smaller side padding for the letter text. */
 @media (max-width: 360px) {
   .letter-screen { padding-left: 14px; padding-right: 14px; }
-  .poem-line { font-size: 1.35rem; line-height: 1.65; }
+  .poem-line { font-size: 1.15rem; line-height: 1.85; }
 }
 
 
@@ -661,5 +683,5 @@ body.letter-open .reading-veil {
   .tease { transform: none; }
   .letter { transform: none; }
   .poem-line,
-  .letter-ending { transform: none; }
+  .letter-ending { transform: none; filter: none; }
 }
