@@ -99,6 +99,20 @@ const MUSIC_FADE_MS = 2500;      // gentle fade-in time in milliseconds
       The lines are short, so they can come a little quicker. */
 const LINE_DELAY_MS = 900;
 
+/* 6. LETTER STYLE — the letter text is shown in a decorative "fancy"
+      symbol style, for example "му נυℓιє". Each normal letter is swapped
+      for a look-alike symbol below. Emojis, dashes and spaces stay the same. */
+const FANCY_LETTERS = {
+  a: "α", b: "в", c: "¢", d: "∂", e: "є", f: "ƒ", g: "g", h: "н", i: "ι",
+  j: "נ", k: "к", l: "ℓ", m: "м", n: "η", o: "σ", p: "ρ", q: "q", r: "я",
+  s: "ѕ", t: "т", u: "υ", v: "ν", w: "ω", x: "χ", y: "у", z: "z"
+};
+
+/* Swap every letter in a text for its fancy symbol. */
+function fancy(text) {
+  return Array.from(text, (ch) => FANCY_LETTERS[ch.toLowerCase()] || ch).join("");
+}
+
 /* =================== END OF SETTINGS =================== */
 
 
@@ -352,10 +366,15 @@ openBtn.addEventListener("click", () => {
 /* Build the poem lines once, from the POEM_LINES array. */
 function buildPoem() {
   const fragment = document.createDocumentFragment();
+
+  // The big title also uses the fancy symbol style.
+  const title = paper.querySelector(".letter-title");
+  if (title) title.textContent = fancy(title.textContent);
+
   POEM_LINES.forEach((line) => {
     const p = document.createElement("p");
     p.className = "poem-line";
-    p.textContent = line;
+    p.textContent = fancy(line);
     fragment.appendChild(p);
   });
   poemEl.appendChild(fragment);

@@ -26,7 +26,7 @@
   --font-display: "Italiana", "Cormorant Garamond", Georgia, serif;
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-letter: "Lora", "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-fraktur: "UnifrakturMaguntia", "Old English Text MT", "Luminari", fantasy;
+  --font-fraktur: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -488,7 +488,7 @@ body.is-scrolling .dust span {
 
 
 /* ---------- 6. Letter text, poem and closing ---------- */
-/* Gold Fraktur (blackletter) title with a warm, dark glow */
+/* Gold title in the fancy symbol style, with a warm, dark glow */
 .letter-title {
   margin: 0 0 0.35em;
   font-family: var(--font-fraktur);
@@ -506,8 +506,8 @@ body.is-scrolling .dust span {
 .poem { position: relative; }
 
 /* One block of the letter. Each block emerges on its own when it scrolls
-   into view (script.js adds .is-visible). Old-style blackletter (Fraktur)
-   in cream, set large with dark shadows so it stays easy to read.
+   into view (script.js adds .is-visible). The fancy symbol style
+   (see FANCY_LETTERS in script.js) in cream, with dark shadows to read.
    Hidden start: slightly lower, smaller and blurred, so the line comes
    out of the dark like something rising into focus. */
 .poem-line {
