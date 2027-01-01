@@ -92,7 +92,7 @@ const TEASE_LINES = [
 const TEASING_TAPS = 5;
 
 /* 4. MUSIC — music.mp3 plays softly in a loop after the first tap. */
-const MUSIC_VOLUME = 0.1;        // starting volume (0 to 1), about 10 percent
+const MUSIC_VOLUME = 0.075;      // starting volume (0 to 1), about 7.5 percent
 const MUSIC_FADE_MS = 2500;      // gentle fade-in time in milliseconds
 
 /* 5. POEM PACE — time between poem lines in milliseconds.
