@@ -490,12 +490,13 @@ body.letter-open .reading-veil {
 .poem { position: relative; }
 
 /* One block of the letter. Each block fades in on its own
-   (script.js adds .is-visible). Lora is a sturdy serif that stays
+   (script.js adds .is-visible). Lora Italic, normal weight, stays
    readable over a bright photo; dark shadows lift it off the image. */
 .poem-line {
   margin: 0 0 1.15em;
   font-family: var(--font-letter);
-  font-weight: 500;
+  font-weight: 400;
+  font-style: italic;
   font-size: clamp(1.05rem, 0.95rem + 0.75vw, 1.3rem);
   line-height: 1.75;
   letter-spacing: 0.005em;
